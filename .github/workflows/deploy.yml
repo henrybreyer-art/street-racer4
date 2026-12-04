@@ -1,0 +1,51 @@
+name: Verify and deploy Mini Tokyo Online
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mini-tokyo-production
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.22.1
+      - name: Install pinned dependencies (and produce an audit lockfile)
+        run: npm install --ignore-scripts --no-audit
+      - name: Rebuild the compressed game source
+        run: npm run build
+      - name: Check JavaScript syntax
+        run: npm run check
+      - name: Run multiplayer server tests
+        run: npm test
+      - name: Block deployments with high or critical dependency advisories
+        run: npm audit --omit=dev --audit-level=high
+
+  deploy:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Render deployment after checks pass
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
+            echo "Missing GitHub Actions secret: RENDER_DEPLOY_HOOK_URL" >&2
+            exit 1
+          fi
+          curl --fail --silent --show-error --request POST "$RENDER_DEPLOY_HOOK_URL"
