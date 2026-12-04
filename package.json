@@ -1,0 +1,19 @@
+{
+  "name": "mini-tokyo-online",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Hardened room-code multiplayer server for Mini Tokyo Night Radio Edition",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node test/check-html.js",
+    "test": "node --test",
+    "build": "node scripts/build-game.js"
+  },
+  "engines": {
+    "node": ">=24.0.0 <25.0.0"
+  },
+  "dependencies": {
+    "ws": "8.23.1"
+  }
+}
