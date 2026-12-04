@@ -45,7 +45,7 @@ jobs:
           RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
         run: |
           if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
-            echo "Missing GitHub Actions secret: RENDER_DEPLOY_HOOK_URL" >&2
-            exit 1
+            echo "::notice::Render is not connected yet; skipping deployment. Add the RENDER_DEPLOY_HOOK_URL repository secret after creating the Render service."
+            exit 0
           fi
           curl --fail --silent --show-error --request POST "$RENDER_DEPLOY_HOOK_URL"
