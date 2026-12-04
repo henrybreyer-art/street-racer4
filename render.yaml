@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: mini-tokyo-online
+    runtime: node
+    buildCommand: npm install --omit=dev --ignore-scripts && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: false
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 24.22.1
