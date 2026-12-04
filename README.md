@@ -20,7 +20,7 @@ For a custom domain, set the Render service environment variable `APP_ORIGIN` to
 
 ## Updating the game safely
 
-Make changes in your private GitHub repository and push them to `main`, or open a pull request and merge it after checks pass. GitHub Actions then deploys the checked version. Dependabot checks npm packages and GitHub Actions weekly and opens update pull requests. Review and merge those updates; the same tests and audit run before they can deploy.
+Make changes in your GitHub repository and push them to `main`, or open a pull request and merge it after checks pass. GitHub Actions then deploys the checked version. Dependabot checks npm packages and GitHub Actions weekly and opens update pull requests. Review and merge those updates; the same tests and audit run before they can deploy.
 
 Do not enable unattended automatic merging of dependency updates. An update can fix a vulnerability, but it can also introduce a breaking change. The workflow is intentionally set up to test updates before production deployment.
 
